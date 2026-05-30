@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: compassionate-anusha-c74994d57c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-a7cef3-coll-cd1808b832064a41ae0fc4a9ec6b9339/ # e.g. /infallible-naveen-... compassionate-anusha-c74994d57c/
+  scaleTargetRef:
+    name: compassionate-anusha-c74994d57c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: compassionate-anusha-c74994d57c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
